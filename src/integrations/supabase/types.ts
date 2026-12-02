@@ -23,6 +23,7 @@ export type Database = {
           quantity: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           customization_notes?: string | null
@@ -51,6 +52,7 @@ export type Database = {
           phone: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -76,7 +78,7 @@ export type Database = {
           created_at: string | null
           delivery_address: string
           id: string
-          items: Json
+          items: NonNullable<Json>
           notes: string | null
           order_number: string
           phone: string
@@ -85,11 +87,12 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           delivery_address: string
           id?: string
-          items: Json
+          items: NonNullable<Json>
           notes?: string | null
           order_number: string
           phone: string
@@ -102,7 +105,7 @@ export type Database = {
           created_at?: string | null
           delivery_address?: string
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           notes?: string | null
           order_number?: string
           phone?: string
@@ -125,6 +128,7 @@ export type Database = {
           state: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           city?: string | null
@@ -172,6 +176,7 @@ export type Database = {
           user_id: string | null
           venue: string | null
         }
+        ComputedFields: never
         Insert: {
           additional_requirements?: string | null
           budget?: string | null
@@ -225,6 +230,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -246,6 +252,7 @@ export type Database = {
           product_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
