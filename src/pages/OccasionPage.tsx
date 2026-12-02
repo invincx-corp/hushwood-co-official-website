@@ -141,9 +141,6 @@ export const OccasionPage = () => {
           <div className="text-center">
             <h1 className="text-4xl font-bold text-primary mb-4">Occasion Not Found</h1>
             <p className="text-muted-foreground mb-6">The occasion you're looking for doesn't exist.</p>
-            <Link to="/catalog/all">
-              <Button>Back to Catalog</Button>
-            </Link>
           </div>
         </main>
         <Footer />
@@ -318,7 +315,7 @@ export const OccasionPage = () => {
                         personalized recommendations and end-to-end planning support.
                       </p>
                       <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <Link to="/#contact">
+                        <Link to={`/quote?occasion=${encodeURIComponent(canonicalOccasion || "other")}&service=${encodeURIComponent(`${config.title} planning`)}`}>
                           <Button size="lg" className="shadow-gold w-full sm:w-auto">
                             Get Consultation
                           </Button>

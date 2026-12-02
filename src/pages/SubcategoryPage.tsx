@@ -8,11 +8,12 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { products } from "@/data/products";
-import { Search, ArrowLeft, Star, Award, Palette, Gift } from "lucide-react";
+import { Search, Star, Award, Palette, Gift } from "lucide-react";
 
 const subcategoryConfig = {
   // Stationery subcategories
   'wedding-stationery': {
+    category: 'stationery',
     title: 'Wedding Stationery',
     description: 'Luxurious wedding invitations, save-the-dates, and ceremony stationery',
     icon: <Star className="w-8 h-8" />,
@@ -20,6 +21,7 @@ const subcategoryConfig = {
     features: ['Custom Calligraphy', 'Gold Foiling', 'Laser Cutting', 'Premium Paper', 'Wax Seals']
   },
   'corporate-branding': {
+    category: 'stationery',
     title: 'Corporate Branding',
     description: 'Professional business stationery and brand identity materials',
     icon: <Award className="w-8 h-8" />,
@@ -27,6 +29,7 @@ const subcategoryConfig = {
     features: ['Brand Consistency', 'Premium Print', 'Multiple Formats', 'Digital Assets']
   },
   'planners-journals': {
+    category: 'stationery',
     title: 'Planners & Journals',
     description: 'Custom planners, journals, and organizational stationery',
     icon: <Palette className="w-8 h-8" />,
@@ -36,6 +39,7 @@ const subcategoryConfig = {
   
   // Gifts subcategories
   'festival-hampers': {
+    category: 'gifts',
     title: 'Festival Gift Hampers',
     description: 'Traditional and modern gift hampers for Indian festivals',
     icon: <Gift className="w-8 h-8" />,
@@ -43,6 +47,7 @@ const subcategoryConfig = {
     features: ['Traditional Items', 'Premium Sweets', 'Custom Packaging', 'Bulk Options']
   },
   'corporate-gifts': {
+    category: 'gifts',
     title: 'Corporate Gift Solutions',
     description: 'Professional corporate gifting for clients and employees',
     icon: <Award className="w-8 h-8" />,
@@ -50,6 +55,7 @@ const subcategoryConfig = {
     features: ['Custom Branding', 'Premium Quality', 'Bulk Discounts', 'Executive Packaging']
   },
   'wedding-gifts': {
+    category: 'gifts',
     title: 'Wedding Gift Hampers',
     description: 'Elegant welcome gifts and wedding favor hampers',
     icon: <Star className="w-8 h-8" />,
@@ -59,6 +65,7 @@ const subcategoryConfig = {
   
   // Decoration subcategories
   'wedding-decor': {
+    category: 'decoration',
     title: 'Wedding Decoration',
     description: 'Grand wedding and reception decoration services',
     icon: <Star className="w-8 h-8" />,
@@ -66,6 +73,7 @@ const subcategoryConfig = {
     features: ['Mandap Design', 'Floral Arrangements', 'Lighting', 'Stage Decoration']
   },
   'corporate-events': {
+    category: 'decoration',
     title: 'Corporate Event Decoration',
     description: 'Professional corporate event and ceremony decorations',
     icon: <Award className="w-8 h-8" />,
@@ -73,6 +81,7 @@ const subcategoryConfig = {
     features: ['Professional Setup', 'Brand Integration', 'Audio Visual', 'VIP Arrangements']
   },
   'festival-decor': {
+    category: 'decoration',
     title: 'Festival Decorations',
     description: 'Traditional and contemporary festival celebration decorations',
     icon: <Palette className="w-8 h-8" />,
@@ -95,12 +104,6 @@ export const SubcategoryPage = () => {
           <div className="text-center">
             <h1 className="text-4xl font-bold text-primary mb-4">Subcategory Not Found</h1>
             <p className="text-muted-foreground mb-6">The subcategory you're looking for doesn't exist.</p>
-            <Link to="/catalog/all">
-              <Button>
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Back to Catalog
-              </Button>
-            </Link>
           </div>
         </main>
         <Footer />
@@ -195,7 +198,7 @@ export const SubcategoryPage = () => {
                       Can't find exactly what you're looking for? Our team specializes in creating 
                       completely custom solutions tailored to your specific requirements.
                     </p>
-                    <Link to="/#contact">
+                    <Link to={`/quote?category=${config.category}&service=${encodeURIComponent(config.title)}`}>
                       <Button size="lg" className="shadow-gold">
                         Request Custom Quote
                       </Button>

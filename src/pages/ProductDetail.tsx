@@ -7,7 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { products } from "@/data/products";
-import { ArrowLeft, Heart, Share2, Download, MessageCircle, Star, ShoppingCart } from "lucide-react";
+import { Heart, Share2, Download, MessageCircle, Star, ShoppingCart } from "lucide-react";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { useCart } from "@/hooks/useCart";
 import { useWishlist } from "@/hooks/useWishlist";
@@ -50,13 +50,7 @@ export const ProductDetail = () => {
         <main className="pt-24 flex items-center justify-center min-h-[80vh]">
           <div className="text-center">
             <h1 className="text-4xl font-bold text-primary mb-4">Product Not Found</h1>
-            <p className="text-muted-foreground mb-6">The product you're looking for doesn't exist.</p>
-            <Link to="/catalog/all">
-              <Button>
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Back to Catalog
-              </Button>
-            </Link>
+            <p className="text-muted-foreground">The product you're looking for doesn't exist.</p>
           </div>
         </main>
         <Footer />

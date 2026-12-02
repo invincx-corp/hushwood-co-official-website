@@ -2,6 +2,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
+import { createPortal, flushSync } from "react-dom";
 import {
   Expand,
   FastForward,
@@ -85,17 +86,19 @@ const SKIP_SECONDS = 10;
 const ReelPlayerDialog = ({
   reel,
   onClose,
+  videoRef,
 }: {
   reel: Reel;
   onClose: () => void;
+  videoRef: React.RefObject<HTMLVideoElement | null>;
 }) => {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     const v = videoRef.current;
@@ -107,25 +110,27 @@ const ReelPlayerDialog = ({
       setProgress(v.duration ? (v.currentTime / v.duration) * 100 : 0);
     };
     const onEnded = () => setIsPlaying(false);
+    const onPlay = () => setIsPlaying(true);
+    const onPause = () => setIsPlaying(false);
     const onFullscreenChange = () =>
       setIsFullscreen(Boolean(document.fullscreenElement));
 
     v.addEventListener("loadedmetadata", onLoaded);
     v.addEventListener("timeupdate", onTime);
     v.addEventListener("ended", onEnded);
+    v.addEventListener("play", onPlay);
+    v.addEventListener("pause", onPause);
     document.addEventListener("fullscreenchange", onFullscreenChange);
-
-    // Start playback automatically with sound (opened via a user click).
-    v.currentTime = 0;
-    v.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
 
     return () => {
       v.removeEventListener("loadedmetadata", onLoaded);
       v.removeEventListener("timeupdate", onTime);
       v.removeEventListener("ended", onEnded);
+      v.removeEventListener("play", onPlay);
+      v.removeEventListener("pause", onPause);
       document.removeEventListener("fullscreenchange", onFullscreenChange);
     };
-  }, [reel.id]);
+  }, [reel.id, videoRef]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -150,10 +155,33 @@ const ReelPlayerDialog = ({
       }
     };
     window.addEventListener("keydown", onKey);
+    const appRoot = document.getElementById("root");
+    const previousInert = appRoot?.inert ?? false;
+    const previousAriaHidden = appRoot?.getAttribute("aria-hidden");
+    const previousOverflow = document.body.style.overflow;
+    const previouslyFocused = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+
+    if (appRoot) {
+      appRoot.inert = true;
+      appRoot.setAttribute("aria-hidden", "true");
+    }
     document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      if (appRoot) {
+        appRoot.inert = previousInert;
+        if (previousAriaHidden === null) {
+          appRoot.removeAttribute("aria-hidden");
+        } else {
+          appRoot.setAttribute("aria-hidden", previousAriaHidden);
+        }
+      }
+      document.body.style.overflow = previousOverflow;
+      previouslyFocused?.focus();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onClose]);
@@ -203,7 +231,7 @@ const ReelPlayerDialog = ({
     }
   };
 
-  return (
+  return createPortal((
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center bg-primary/80 backdrop-blur-sm p-4"
       onClick={onClose}
@@ -212,8 +240,7 @@ const ReelPlayerDialog = ({
       aria-label={`Playing reel: ${reel.title}`}
     >
       <div
-        className="relative w-full max-w-[380px] mx-auto"
-        style={{ maxHeight: "90vh", aspectRatio: "9 / 16" }}
+        className="relative w-full max-w-[380px] max-h-[90vh] aspect-[9/16] mx-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-elegant border border-border bg-muted flex flex-col">
@@ -225,6 +252,7 @@ const ReelPlayerDialog = ({
               className="absolute inset-0 w-full h-full object-cover"
               playsInline
               preload="auto"
+              onVolumeChange={(event) => setIsMuted(event.currentTarget.muted)}
               onClick={toggle}
             />
 
@@ -241,6 +269,7 @@ const ReelPlayerDialog = ({
             </div>
 
             <button
+              ref={closeButtonRef}
               onClick={onClose}
               aria-label="Close reel player"
               className="absolute top-3 right-3 w-9 h-9 rounded-full bg-background/70 backdrop-blur-sm flex items-center justify-center text-primary hover:bg-background transition-colors"
@@ -335,11 +364,12 @@ const ReelPlayerDialog = ({
         </p>
       </div>
     </div>
-  );
+  ), document.body);
 };
 
 const ReelCard = ({ reel }: { reel: Reel }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const playerVideoRef = useRef<HTMLVideoElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [showPlayer, setShowPlayer] = useState(false);
 
@@ -367,7 +397,13 @@ const ReelCard = ({ reel }: { reel: Reel }) => {
 
   const openPlayer = () => {
     pause();
-    setShowPlayer(true);
+    flushSync(() => setShowPlayer(true));
+    const playerVideo = playerVideoRef.current;
+    if (!playerVideo) return;
+
+    playerVideo.currentTime = 0;
+    playerVideo.muted = false;
+    void playerVideo.play().catch(() => setIsPlaying(false));
   };
 
   return (
@@ -443,7 +479,11 @@ const ReelCard = ({ reel }: { reel: Reel }) => {
       </Card>
 
       {showPlayer && (
-        <ReelPlayerDialog reel={reel} onClose={() => setShowPlayer(false)} />
+        <ReelPlayerDialog
+          reel={reel}
+          videoRef={playerVideoRef}
+          onClose={() => setShowPlayer(false)}
+        />
       )}
     </>
   );

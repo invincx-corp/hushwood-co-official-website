@@ -94,9 +94,9 @@ const Checkout = () => {
         throw error;
       }
 
-      // Send order confirmation email
+      let notificationSent = true;
       try {
-        await supabase.functions.invoke("send-order-email", {
+        const { error: emailError } = await supabase.functions.invoke("send-order-email", {
           body: {
             orderNumber,
             customerName: formData.fullName,
@@ -116,16 +116,19 @@ const Checkout = () => {
             notes: formData.notes
           }
         });
+        if (emailError) throw emailError;
       } catch (emailError) {
-        console.error("Email notification failed:", emailError);
-        // Don't block order completion if email fails
+        notificationSent = false;
+        console.error("Order notification could not be sent:", emailError);
       }
 
       await clearCart();
 
       toast({
-        title: "Order placed successfully!",
-        description: `Your order number is ${orderNumber}. We'll contact you shortly with pricing and details.`
+        title: notificationSent ? "Order placed successfully" : "Order placed; email notice delayed",
+        description: notificationSent
+          ? `Your order ${orderNumber} is saved, and our team has been notified.`
+          : `Your order ${orderNumber} is saved, but the email notice could not be confirmed.`
       });
 
       navigate('/profile');

@@ -34,6 +34,8 @@ interface Quote {
   created_at: string;
   event_date: string | null;
   budget: string | null;
+  customizations?: string | null;
+  additional_requirements?: string | null;
 }
 
 interface Profile {
@@ -274,6 +276,18 @@ const Profile = () => {
                           <div>
                             <span className="font-semibold">Budget: </span>
                             <span className="text-muted-foreground">{quote.budget}</span>
+                          </div>
+                        )}
+                        {quote.customizations && (
+                          <div>
+                            <span className="font-semibold">Personalization: </span>
+                            <span className="text-muted-foreground whitespace-pre-wrap">{quote.customizations}</span>
+                          </div>
+                        )}
+                        {quote.additional_requirements && (
+                          <div>
+                            <span className="font-semibold">Service requirements: </span>
+                            <span className="text-muted-foreground whitespace-pre-wrap">{quote.additional_requirements}</span>
                           </div>
                         )}
                         <div>

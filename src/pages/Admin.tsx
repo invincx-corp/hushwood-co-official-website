@@ -43,6 +43,7 @@ interface Quote {
   venue?: string;
   budget?: string;
   customizations?: string;
+  additional_requirements?: string;
   status: string;
   created_at: string;
 }
@@ -349,6 +350,14 @@ const Admin = () => {
                       <p className="text-sm font-medium">Customizations</p>
                       <p className="text-sm text-muted-foreground whitespace-pre-wrap">
                         {quote.customizations}
+                      </p>
+                    </div>
+                  )}
+                  {quote.additional_requirements && (
+                    <div>
+                      <p className="text-sm font-medium">Service-specific requirements</p>
+                      <p className="text-sm text-muted-foreground whitespace-pre-wrap">
+                        {quote.additional_requirements}
                       </p>
                     </div>
                   )}

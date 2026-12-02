@@ -13,6 +13,8 @@ interface QuoteEmailRequest {
   email: string;
   phone: string;
   company?: string;
+  service_name?: string;
+  service_category?: string;
   occasion?: string;
   event_date?: string;
   guest_count?: number;
@@ -22,6 +24,17 @@ interface QuoteEmailRequest {
   additional_requirements?: string;
 }
 
+const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (character) => {
+  const entities: Record<string, string> = {
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  };
+  return entities[character] ?? character;
+});
+
 const handler = async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -30,6 +43,7 @@ const handler = async (req: Request): Promise<Response> => {
   try {
     const quoteData: QuoteEmailRequest = await req.json();
     console.log("Sending quote request notification for:", quoteData.email);
+    const text = (value: string | undefined) => value ? escapeHtml(value) : "";
 
     const emailHtml = `
       <!DOCTYPE html>
@@ -48,22 +62,28 @@ const handler = async (req: Request): Promise<Response> => {
             <table style="width: 100%; margin-bottom: 30px;">
               <tr>
                 <td style="padding: 8px 0; font-weight: bold; width: 180px;">Name:</td>
-                <td style="padding: 8px 0;">${quoteData.name}</td>
+                <td style="padding: 8px 0;">${text(quoteData.name)}</td>
               </tr>
               <tr>
                 <td style="padding: 8px 0; font-weight: bold;">Email:</td>
-                <td style="padding: 8px 0;">${quoteData.email}</td>
+                <td style="padding: 8px 0;">${text(quoteData.email)}</td>
               </tr>
               <tr>
                 <td style="padding: 8px 0; font-weight: bold;">Phone:</td>
-                <td style="padding: 8px 0;">${quoteData.phone}</td>
+                <td style="padding: 8px 0;">${text(quoteData.phone)}</td>
               </tr>
               ${quoteData.company ? `
               <tr>
                 <td style="padding: 8px 0; font-weight: bold;">Company:</td>
-                <td style="padding: 8px 0;">${quoteData.company}</td>
+                <td style="padding: 8px 0;">${text(quoteData.company)}</td>
               </tr>
               ` : ''}
+            </table>
+
+            <h2 style="color: #D4AF37;">Requested Service</h2>
+            <table style="width: 100%; margin-bottom: 30px;">
+              ${quoteData.service_name ? `<tr><td style="padding: 8px 0; font-weight: bold; width: 180px;">Service:</td><td style="padding: 8px 0;">${text(quoteData.service_name)}</td></tr>` : ''}
+              ${quoteData.service_category ? `<tr><td style="padding: 8px 0; font-weight: bold;">Category:</td><td style="padding: 8px 0;">${text(quoteData.service_category)}</td></tr>` : ''}
             </table>
 
             <h2 style="color: #D4AF37;">Event Details</h2>
@@ -71,7 +91,7 @@ const handler = async (req: Request): Promise<Response> => {
               ${quoteData.occasion ? `
               <tr>
                 <td style="padding: 8px 0; font-weight: bold; width: 180px;">Occasion:</td>
-                <td style="padding: 8px 0;">${quoteData.occasion}</td>
+                <td style="padding: 8px 0;">${text(quoteData.occasion)}</td>
               </tr>
               ` : ''}
               ${quoteData.event_date ? `
@@ -89,13 +109,13 @@ const handler = async (req: Request): Promise<Response> => {
               ${quoteData.venue ? `
               <tr>
                 <td style="padding: 8px 0; font-weight: bold;">Venue:</td>
-                <td style="padding: 8px 0;">${quoteData.venue}</td>
+                <td style="padding: 8px 0;">${text(quoteData.venue)}</td>
               </tr>
               ` : ''}
               ${quoteData.budget ? `
               <tr>
                 <td style="padding: 8px 0; font-weight: bold;">Budget:</td>
-                <td style="padding: 8px 0;">${quoteData.budget}</td>
+                <td style="padding: 8px 0;">${text(quoteData.budget)}</td>
               </tr>
               ` : ''}
             </table>
@@ -103,14 +123,14 @@ const handler = async (req: Request): Promise<Response> => {
             ${quoteData.customizations ? `
               <h2 style="color: #D4AF37;">Customizations</h2>
               <div style="background: white; padding: 15px; border-radius: 8px; border-left: 4px solid #D4AF37; margin-bottom: 20px;">
-                <p style="margin: 0; white-space: pre-wrap;">${quoteData.customizations}</p>
+                <p style="margin: 0; white-space: pre-wrap;">${text(quoteData.customizations)}</p>
               </div>
             ` : ''}
 
             ${quoteData.additional_requirements ? `
               <h2 style="color: #D4AF37;">Additional Requirements</h2>
               <div style="background: white; padding: 15px; border-radius: 8px; border-left: 4px solid #D4AF37;">
-                <p style="margin: 0; white-space: pre-wrap;">${quoteData.additional_requirements}</p>
+                <p style="margin: 0; white-space: pre-wrap;">${text(quoteData.additional_requirements)}</p>
               </div>
             ` : ''}
           </div>
@@ -126,7 +146,7 @@ const handler = async (req: Request): Promise<Response> => {
     const emailResponse = await resend.emails.send({
       from: "Hushwood & Co Quotes <onboarding@resend.dev>",
       to: ["hushwoodco@gmail.com"],
-      subject: `New Quote Request from ${quoteData.name} - ${quoteData.occasion || 'Event'}`,
+      subject: `New Quote Request: ${quoteData.service_name || quoteData.occasion || "Event"}`,
       html: emailHtml,
     });
 

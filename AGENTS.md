@@ -1,0 +1,3 @@
+Route navigation uses an App-level location-key scroll map: PUSH/REPLACE reset to the top and POP restores the prior entry, keeping browser history predictable.
+Product and service quote selections are stored as labeled lines in the existing `quotes.additional_requirements` field and shown to customers and staff, avoiding an unnecessary database migration.
+The reel player is portaled to `document.body` and temporarily inerts the app root so playback controls remain available while background interaction is blocked.

@@ -35,9 +35,9 @@ export const Contact = () => {
 
       if (error) throw error;
 
-      // Send email notification
+      let notificationSent = true;
       try {
-        await supabase.functions.invoke("send-contact-email", {
+        const { error: emailError } = await supabase.functions.invoke("send-contact-email", {
           body: {
             name: formData.name,
             email: formData.email,
@@ -45,13 +45,17 @@ export const Contact = () => {
             message: formData.message
           }
         });
+        if (emailError) throw emailError;
       } catch (emailError) {
-        console.error("Email notification failed:", emailError);
+        notificationSent = false;
+        console.error("Contact notification could not be sent:", emailError);
       }
 
       toast({
-        title: "Message sent successfully!",
-        description: "We'll get back to you as soon as possible.",
+        title: notificationSent ? "Message sent successfully" : "Message saved; email notice delayed",
+        description: notificationSent
+          ? "Your message is saved, and our team has been notified."
+          : "Your message is saved for our team, but the email notice could not be confirmed.",
       });
 
       // Reset form

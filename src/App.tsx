@@ -2,8 +2,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { BrowserRouter, Routes, Route, useLocation, useNavigationType } from "react-router-dom";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { AuthProvider } from "./contexts/AuthContext";
 import Index from "./pages/Index";
 import { ProductCatalog } from "./pages/ProductCatalog";
@@ -26,11 +26,37 @@ import NotFound from "./pages/NotFound";
 const queryClient = new QueryClient();
 
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const navigationType = useNavigationType();
+  const currentKey = useRef(location.key);
+  const scrollPositions = useRef(new Map<string, number>());
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    let frame = 0;
+    const savePosition = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        scrollPositions.current.set(currentKey.current, window.scrollY);
+      });
+    };
+
+    window.addEventListener("scroll", savePosition, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", savePosition);
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    scrollPositions.current.set(currentKey.current, window.scrollY);
+    currentKey.current = location.key;
+
+    if (navigationType === "POP") {
+      window.scrollTo(0, scrollPositions.current.get(location.key) ?? 0);
+    } else if (!location.hash) {
+      window.scrollTo(0, 0);
+    }
+  }, [location.hash, location.key, navigationType]);
 
   return null;
 };

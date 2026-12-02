@@ -132,9 +132,6 @@ export const VenuePage = () => {
           <div className="text-center">
             <h1 className="text-4xl font-bold text-primary mb-4">Venue Not Found</h1>
             <p className="text-muted-foreground mb-6">The venue you're looking for doesn't exist.</p>
-            <Link to="/catalog/all">
-              <Button>Back to Catalog</Button>
-            </Link>
           </div>
         </main>
         <Footer />
@@ -211,7 +208,7 @@ export const VenuePage = () => {
                   </div>
                   
                   <div className="mt-6 pt-4 border-t">
-                    <Link to="/#contact">
+                    <Link to={`/quote?category=decoration&venue=${encodeURIComponent(venue || "")}&service=${encodeURIComponent(`${config.title} decoration`)}`}>
                       <Button className="w-full shadow-gold">
                         Get Venue Consultation
                       </Button>
@@ -254,7 +251,7 @@ export const VenuePage = () => {
                           custom solutions that perfectly complement your venue's unique characteristics.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                          <Link to="/#contact">
+                          <Link to={`/quote?category=decoration&venue=${encodeURIComponent(venue || "")}&service=${encodeURIComponent(`${config.title} site visit`)}`}>
                             <Button size="lg" className="shadow-gold w-full sm:w-auto">
                               Schedule Site Visit
                             </Button>
