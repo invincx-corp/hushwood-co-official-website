@@ -283,7 +283,7 @@ export const QuoteRequest = () => {
                           <Select value={formData.occasion} onValueChange={(value) => setFormData({ ...formData, occasion: value })}>
                             <SelectTrigger id="occasion"><SelectValue placeholder="Select occasion" /></SelectTrigger>
                             <SelectContent>
-                              {occasionOptions.map((occasion) => <SelectItem key={occasion} value={occasion} className="capitalize">{occasion.replaceAll("-", " ")}</SelectItem>)}
+                              {occasionOptions.map((occasion) => <SelectItem key={occasion} value={occasion} className="capitalize">{occasion.replace(/-/g, " ")}</SelectItem>)}
                             </SelectContent>
                           </Select>
                         </div>
@@ -431,7 +431,7 @@ export const QuoteRequest = () => {
                       </div>
                     </div>
                   )}
-                  {contextVenue && <p className="text-sm text-muted-foreground mt-3">Venue type: {contextVenue.replaceAll("-", " ")}</p>}
+                  {contextVenue && <p className="text-sm text-muted-foreground mt-3">Venue type: {contextVenue.replace(/-/g, " ")}</p>}
                 </CardContent>
               </Card>
 
