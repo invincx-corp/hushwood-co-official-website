@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
 import { createPortal, flushSync } from "react-dom";
@@ -121,6 +122,9 @@ const ReelPlayerDialog = ({
     v.addEventListener("play", onPlay);
     v.addEventListener("pause", onPause);
     document.addEventListener("fullscreenchange", onFullscreenChange);
+    onLoaded();
+    onTime();
+    setIsPlaying(!v.paused);
 
     return () => {
       v.removeEventListener("loadedmetadata", onLoaded);
@@ -233,7 +237,7 @@ const ReelPlayerDialog = ({
 
   return createPortal((
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-primary/80 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-foreground/40 backdrop-blur-md p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -268,25 +272,31 @@ const ReelPlayerDialog = ({
               </Badge>
             </div>
 
-            <button
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
               ref={closeButtonRef}
               onClick={onClose}
               aria-label="Close reel player"
-              className="absolute top-3 right-3 w-9 h-9 rounded-full bg-background/70 backdrop-blur-sm flex items-center justify-center text-primary hover:bg-background transition-colors"
+              className="absolute top-3 right-3 z-10 h-9 w-9 rounded-full bg-background/70 p-0 text-primary backdrop-blur-sm hover:bg-background"
             >
               <X className="w-5 h-5" />
-            </button>
+            </Button>
 
             {!isPlaying && (
-              <button
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
                 onClick={toggle}
                 aria-label="Play reel"
-                className="absolute inset-0 flex items-center justify-center"
+                className="absolute inset-0 h-full w-full rounded-none bg-transparent p-0 text-primary hover:bg-transparent"
               >
                 <span className="w-14 h-14 rounded-full bg-background/70 backdrop-blur-sm flex items-center justify-center shadow-elegant">
                   <Play className="w-6 h-6 text-primary" />
                 </span>
-              </button>
+              </Button>
             )}
           </div>
 
@@ -304,31 +314,40 @@ const ReelPlayerDialog = ({
             />
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1">
-                <button
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
                   onClick={() => seekBy(-SKIP_SECONDS)}
                   aria-label="Back 10 seconds"
-                  className="w-9 h-9 rounded-full hover:bg-muted flex items-center justify-center text-primary"
+                  className="h-9 w-9 rounded-full p-0 text-primary"
                 >
                   <Rewind className="w-4 h-4" />
-                </button>
-                <button
+                </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
                   onClick={toggle}
                   aria-label={isPlaying ? "Pause reel" : "Play reel"}
-                  className="w-9 h-9 rounded-full hover:bg-muted flex items-center justify-center text-primary"
+                  className="h-9 w-9 rounded-full p-0 text-primary"
                 >
                   {isPlaying ? (
                     <Pause className="w-5 h-5" />
                   ) : (
                     <Play className="w-5 h-5" />
                   )}
-                </button>
-                <button
+                </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
                   onClick={() => seekBy(SKIP_SECONDS)}
                   aria-label="Forward 10 seconds"
-                  className="w-9 h-9 rounded-full hover:bg-muted flex items-center justify-center text-primary"
+                  className="h-9 w-9 rounded-full p-0 text-primary"
                 >
                   <FastForward className="w-4 h-4" />
-                </button>
+                </Button>
               </div>
 
               <span className="text-xs text-muted-foreground tabular-nums">
@@ -336,24 +355,30 @@ const ReelPlayerDialog = ({
               </span>
 
               <div className="flex items-center gap-1">
-                <button
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
                   onClick={toggleMute}
                   aria-label={isMuted ? "Unmute reel" : "Mute reel"}
-                  className="w-9 h-9 rounded-full hover:bg-muted flex items-center justify-center text-primary"
+                  className="h-9 w-9 rounded-full p-0 text-primary"
                 >
                   {isMuted ? (
                     <VolumeX className="w-4 h-4" />
                   ) : (
                     <Volume2 className="w-4 h-4" />
                   )}
-                </button>
-                <button
+                </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
                   onClick={toggleFullscreen}
                   aria-label="View fullscreen"
-                  className="w-9 h-9 rounded-full hover:bg-muted flex items-center justify-center text-primary"
+                  className="h-9 w-9 rounded-full p-0 text-primary"
                 >
                   <Expand className="w-4 h-4" />
-                </button>
+                </Button>
               </div>
             </div>
           </div>

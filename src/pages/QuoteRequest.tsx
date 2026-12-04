@@ -68,6 +68,56 @@ const genericFields: ServiceField[] = [
   { key: "quantityOrAudience", label: "Quantity or audience size", control: "text", placeholder: "Estimated number of items or attendees" },
 ];
 
+const productDetailPrompts: Record<Product["category"], string> = {
+  stationery: "Add the wording, names, language, print or digital format, and finishing details for this design.",
+  gifts: "Share recipient preferences, must-have contents, dietary needs, and packaging details for this gift.",
+  decoration: "Describe the spaces, theme, colors, materials, and setup details for this decoration.",
+  corporate: "Share the audience, brand requirements, deliverables, and approval details for this solution.",
+};
+
+const servicePriorityOptions: Record<Product["category"], string[]> = {
+  stationery: ["Visual direction and wording", "Print quality and paper", "Digital delivery", "Matching event pieces", "Personalization"],
+  gifts: ["Gift contents and recipient fit", "Packaging and presentation", "Branding or custom message", "Bulk delivery", "Dietary or accessibility needs"],
+  decoration: ["Theme and color palette", "Key spaces and focal points", "Flowers and materials", "Lighting and staging", "Installation timing"],
+  corporate: ["Brand integration", "Guest or employee experience", "Planning and coordination", "Production and technical setup", "Approvals and procurement"],
+};
+
+const getRequestContextFields = (
+  product: Product | undefined,
+  requestedService: string | undefined,
+  category: Product["category"] | null,
+): ServiceField[] => {
+  if (product) {
+    return [
+      {
+        key: "productFeatures",
+        label: `Which features of ${product.title} should we include?`,
+        control: "checks",
+        options: product.features,
+      },
+      {
+        key: "productDetails",
+        label: `Details for ${product.title}`,
+        control: "textarea",
+        placeholder: productDetailPrompts[product.category],
+      },
+    ];
+  }
+
+  if (requestedService) {
+    return [
+      {
+        key: "servicePriorities",
+        label: `What should we prioritize for ${requestedService}?`,
+        control: "checks",
+        options: category ? servicePriorityOptions[category] : ["Design direction", "Quantity or scope", "Venue or delivery", "Schedule and budget"],
+      },
+    ];
+  }
+
+  return [];
+};
+
 const initialFormData = {
   name: "",
   email: "",
@@ -101,7 +151,10 @@ export const QuoteRequest = () => {
   const contextVenue = searchParams.get("venue") ?? "";
   const requestedService = searchParams.get("service")?.trim();
   const serviceName = product?.title ?? requestedService ?? "Custom Event & Service Request";
-  const fields = category ? categoryFields[category] : genericFields;
+  const fields = [
+    ...(category ? categoryFields[category] : genericFields),
+    ...getRequestContextFields(product, requestedService, category),
+  ];
   const occasionOptions = useMemo(
     () => Array.from(new Set([...(product?.occasion ?? []), contextOccasion, "wedding", "birthday", "corporate", "festival", "other"].filter(Boolean))),
     [product, contextOccasion],
