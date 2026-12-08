@@ -82,6 +82,152 @@ const servicePriorityOptions: Record<Product["category"], string[]> = {
   corporate: ["Brand integration", "Guest or employee experience", "Planning and coordination", "Production and technical setup", "Approvals and procurement"],
 };
 
+const occasionQuestionSets: Record<string, ServiceField[]> = {
+  wedding: [
+    { key: "weddingFunctions", label: "Which wedding functions need support?", control: "select", options: ["Engagement", "Mehendi", "Haldi", "Sangeet", "Wedding ceremony", "Reception", "Multiple functions"] },
+    { key: "weddingStyle", label: "Wedding style, colors, or traditions", control: "textarea", placeholder: "Share the couple's style, cultural traditions, palette, and any must-have details." },
+  ],
+  engagement: [
+    { key: "engagementFormat", label: "Engagement celebration format", control: "select", options: ["Ring ceremony", "Family gathering", "Formal celebration", "Outdoor celebration", "Not decided"] },
+    { key: "engagementDetails", label: "Personal touches for the couple", control: "textarea", placeholder: "Share names, story, preferred motifs, or meaningful details to include." },
+  ],
+  anniversary: [
+    { key: "anniversaryMilestone", label: "Anniversary milestone", control: "select", options: ["1–5 years", "10 years", "25 years", "50 years", "Other milestone"] },
+    { key: "anniversaryStyle", label: "Memories or theme to celebrate", control: "textarea", placeholder: "Tell us about the couple, their story, and the mood you want to create." },
+  ],
+  "baby shower": [
+    { key: "babyShowerFormat", label: "Baby shower celebration style", control: "select", options: ["Traditional ceremony", "Modern gathering", "Surprise celebration", "Naming ceremony", "Other"] },
+    { key: "babyShowerDetails", label: "Family preferences and theme", control: "textarea", placeholder: "Share the parents' preferences, chosen theme, colors, and any family traditions." },
+  ],
+  "bridal shower": [
+    { key: "bridalShowerMood", label: "Bridal shower mood", control: "select", options: ["Elegant brunch", "Garden gathering", "Playful party", "Traditional celebration", "Other"] },
+    { key: "bridalShowerDetails", label: "Bride's interests and personal touches", control: "textarea", placeholder: "Share favorite colors, interests, games, or details that feel personal to the bride." },
+  ],
+  bachelorette: [
+    { key: "bacheloretteStyle", label: "Bachelorette celebration style", control: "select", options: ["Relaxed getaway", "Glamorous evening", "At-home celebration", "Adventure or activity", "Other"] },
+    { key: "bacheloretteDetails", label: "Group preferences and plans", control: "textarea", placeholder: "Share the group's interests, schedule, dress theme, and any surprises to plan." },
+  ],
+  birthday: [
+    { key: "birthdayMilestone", label: "Birthday milestone or age group", control: "select", options: ["Child's birthday", "Teen celebration", "Adult birthday", "Milestone birthday", "Not specified"] },
+    { key: "birthdayTheme", label: "Birthday theme and favorite details", control: "textarea", placeholder: "Share the guest of honor's interests, favorite colors, and any special moments to include." },
+  ],
+  festivals: [
+    { key: "festivalName", label: "Festival or special day", control: "select", options: ["Diwali", "Holi", "Navratri", "New Year", "Other festival"] },
+    { key: "festivalTraditions", label: "Traditions, recipients, or distribution plan", control: "textarea", placeholder: "Share the traditions to honor, who will receive the items, and any dietary or packaging needs." },
+  ],
+  corporate: [
+    { key: "corporateAudience", label: "Who is this event or project for?", control: "select", options: ["Employees", "Clients", "Partners", "Public attendees", "Government representatives", "Mixed audience"] },
+    { key: "corporateSuccess", label: "Brand, approvals, or desired outcome", control: "textarea", placeholder: "Share brand guidelines, approval steps, audience experience goals, or procurement requirements." },
+  ],
+  inauguration: [
+    { key: "inaugurationFormat", label: "Inauguration type", control: "select", options: ["Office or facility opening", "Store or venue opening", "Public project opening", "Ribbon-cutting ceremony", "Other"] },
+    { key: "inaugurationProtocol", label: "Ceremony sequence and protocol", control: "textarea", placeholder: "Share the run of show, dignitary needs, accessibility, and any venue restrictions." },
+  ],
+  "public events": [
+    { key: "publicEventType", label: "Public event format", control: "select", options: ["Community celebration", "Cultural program", "Public awareness event", "Outdoor gathering", "Other"] },
+    { key: "publicEventNeeds", label: "Audience and public-facing requirements", control: "textarea", placeholder: "Share expected audience flow, information or signage needs, and access considerations." },
+  ],
+  government: [
+    { key: "governmentProgram", label: "Government event or program type", control: "select", options: ["Official ceremony", "Public service program", "Scheme launch", "Government conference", "Other"] },
+    { key: "governmentProtocol", label: "Protocol, approvals, or accessibility needs", control: "textarea", placeholder: "Share protocol, language, security, accessibility, and procurement requirements." },
+  ],
+  launch: [
+    { key: "launchFormat", label: "Launch or activation format", control: "select", options: ["Product launch", "Brand activation", "Press or media event", "Public program launch", "Other"] },
+    { key: "launchExperience", label: "Product reveal and brand experience", control: "textarea", placeholder: "Describe the reveal, demonstrations, key messages, and brand moments to highlight." },
+  ],
+  awards: [
+    { key: "awardFormat", label: "Awards or recognition format", control: "select", options: ["Stage ceremony", "Employee recognition", "Client or partner awards", "Community awards", "Other"] },
+    { key: "awardDetails", label: "Award categories and presentation needs", control: "textarea", placeholder: "Share award categories, recipient names, stage sequence, and keepsake preferences." },
+  ],
+  "trade show": [
+    { key: "tradeShowPresence", label: "Exhibition presence", control: "select", options: ["Exhibitor booth", "Product demonstration", "Visitor giveaways", "Full brand activation", "Other"] },
+    { key: "tradeShowDetails", label: "Booth, logistics, and lead goals", control: "textarea", placeholder: "Share booth dimensions, venue rules, setup times, and the experience you want visitors to remember." },
+  ],
+  housewarming: [
+    { key: "housewarmingSetting", label: "Home or gathering setting", control: "select", options: ["Apartment", "Independent home", "Garden or terrace", "Family ceremony", "Other"] },
+    { key: "housewarmingDetails", label: "Rituals, rooms, or hosting needs", control: "textarea", placeholder: "Share the ceremony traditions, spaces to prepare, and guest welcome or gifting needs." },
+  ],
+  "special days": [
+    { key: "specialDayType", label: "Special day or recognition moment", control: "select", options: ["New Year", "Teacher or appreciation day", "Personal milestone", "Seasonal celebration", "Other"] },
+    { key: "specialDayMessage", label: "Message or personalization", control: "textarea", placeholder: "Share who you are celebrating, the message to convey, and any personalization details." },
+  ],
+  retirement: [
+    { key: "retirementFormat", label: "Farewell celebration format", control: "select", options: ["Formal send-off", "Team gathering", "Surprise celebration", "Keepsake or gifting only", "Other"] },
+    { key: "retirementTribute", label: "Career highlights and tribute details", control: "textarea", placeholder: "Share the retiree's role, years of service, memorable achievements, and preferred tone." },
+  ],
+  "family events": [
+    { key: "familyEventType", label: "Family celebration type", control: "select", options: ["Naming ceremony", "Family reunion", "Religious ceremony", "Milestone celebration", "Other"] },
+    { key: "familyEventTraditions", label: "Family traditions and gathering needs", control: "textarea", placeholder: "Share traditions, family preferences, and any special arrangements for guests." },
+  ],
+  other: [
+    { key: "otherOccasionType", label: "What kind of occasion are you planning?", control: "textarea", placeholder: "Describe the occasion and what you would like us to create or arrange." },
+    { key: "otherOccasionMemory", label: "What should guests remember?", control: "textarea", placeholder: "Share the feeling, message, or details that matter most to you." },
+  ],
+};
+
+const occasionQuestionAliases: Record<string, string> = {
+  "award ceremony": "awards",
+  achievement: "awards",
+  appreciation: "corporate",
+  "baby shower": "baby shower",
+  "brand activation": "launch",
+  business: "corporate",
+  "client relations": "corporate",
+  celebration: "family events",
+  diwali: "festivals",
+  "employee recognition": "awards",
+  exhibition: "trade show",
+  family_events: "family events",
+  "government events": "government",
+  "public program": "government",
+  govt_events: "government",
+  holi: "festivals",
+  inaugurations: "inauguration",
+  "naming ceremony": "baby shower",
+  "new year": "special days",
+  navratri: "festivals",
+  "personal": "special days",
+  "private party": "birthday",
+  "product launch": "launch",
+  "public launch": "launch",
+  "public events": "public events",
+  recognition: "awards",
+  reception: "wedding",
+  scheme: "government",
+  student: "special days",
+  "trade show": "trade show",
+};
+
+const standardOccasions = [
+  "wedding", "engagement", "anniversary", "baby_shower", "bridal_shower", "bachelorette",
+  "birthday", "corporate", "festivals", "inaugurations", "housewarming", "awards",
+  "public_events", "govt_events", "public_launch", "special_days", "retirement", "private_party", "other",
+];
+
+const normalizeOccasion = (value: string) => value.trim().toLowerCase().replace(/[_-]+/g, " ");
+
+const getOccasionFields = (value: string): ServiceField[] => {
+  const normalized = normalizeOccasion(value);
+  if (!normalized) return [];
+  const questionSet = occasionQuestionAliases[normalized] ?? normalized;
+  return occasionQuestionSets[questionSet] ?? [
+    { key: "customOccasionDetails", label: `What details should we plan for this ${value.replace(/[_-]+/g, " ")}?`, control: "textarea", placeholder: "Share the format, guests, traditions, and any details that matter for this occasion." },
+  ];
+};
+
+const occasionDisplayLabels: Record<string, string> = {
+  baby_shower: "Baby Shower",
+  bridal_shower: "Bridal Shower",
+  govt_events: "Government Events",
+  private_party: "Office or Private Party",
+  public_events: "Public Events",
+  public_launch: "Public Launch",
+  special_days: "Special Days",
+};
+
+const formatOccasionLabel = (value: string) =>
+  occasionDisplayLabels[value] ?? value.replace(/[_-]+/g, " ");
+
 const getRequestContextFields = (
   product: Product | undefined,
   requestedService: string | undefined,
@@ -155,8 +301,18 @@ export const QuoteRequest = () => {
     ...(category ? categoryFields[category] : genericFields),
     ...getRequestContextFields(product, requestedService, category),
   ];
+  const occasionFields = getOccasionFields(formData.occasion);
   const occasionOptions = useMemo(
-    () => Array.from(new Set([...(product?.occasion ?? []), contextOccasion, "wedding", "birthday", "corporate", "festival", "other"].filter(Boolean))),
+    () => {
+      const options = [contextOccasion, ...(product?.occasion ?? []), ...standardOccasions];
+      const seen = new Set<string>();
+      return options.filter((option) => {
+        const key = normalizeOccasion(option);
+        if (!key || seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    },
     [product, contextOccasion],
   );
 
@@ -178,10 +334,16 @@ export const QuoteRequest = () => {
       const formatted = Array.isArray(value) ? value.join(", ") : value?.trim() ?? "";
       return formatted ? [`${field.label}: ${formatted}`] : [];
     });
+    const occasionLines = occasionFields.flatMap((field) => {
+      const value = serviceDetails[field.key];
+      const formatted = Array.isArray(value) ? value.join(", ") : value?.trim() ?? "";
+      return formatted ? [`${field.label}: ${formatted}`] : [];
+    });
     const additionalRequirements = [
       `Requested service: ${serviceName}`,
       category ? `Service category: ${categoryLabels[category]}` : null,
       ...tailoredLines,
+      ...occasionLines,
       formData.additionalRequirements.trim()
         ? `Additional notes: ${formData.additionalRequirements.trim()}`
         : null,
@@ -336,7 +498,7 @@ export const QuoteRequest = () => {
                           <Select value={formData.occasion} onValueChange={(value) => setFormData({ ...formData, occasion: value })}>
                             <SelectTrigger id="occasion"><SelectValue placeholder="Select occasion" /></SelectTrigger>
                             <SelectContent>
-                              {occasionOptions.map((occasion) => <SelectItem key={occasion} value={occasion} className="capitalize">{occasion.replace(/-/g, " ")}</SelectItem>)}
+                              {occasionOptions.map((occasion) => <SelectItem key={occasion} value={occasion} className="capitalize">{formatOccasionLabel(occasion)}</SelectItem>)}
                             </SelectContent>
                           </Select>
                         </div>
@@ -358,6 +520,31 @@ export const QuoteRequest = () => {
                         )}
                       </div>
                     </section>
+
+                    {occasionFields.length > 0 && (
+                      <section className="space-y-4 border-t pt-6">
+                        <h2 className="text-lg font-semibold text-primary">{formatOccasionLabel(formData.occasion)} Details</h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          {occasionFields.map((field) => {
+                            const value = serviceDetails[field.key];
+                            const textValue = typeof value === "string" ? value : "";
+                            return (
+                              <div key={field.key} className={field.control === "textarea" ? "md:col-span-2 space-y-2" : "space-y-2"}>
+                                <Label htmlFor={field.key}>{field.label}</Label>
+                                {field.control === "select" ? (
+                                  <Select value={textValue} onValueChange={(nextValue) => setServiceDetails({ ...serviceDetails, [field.key]: nextValue })}>
+                                    <SelectTrigger id={field.key}><SelectValue placeholder="Choose an option" /></SelectTrigger>
+                                    <SelectContent>{(field.options ?? []).map((option) => <SelectItem key={option} value={option}>{option}</SelectItem>)}</SelectContent>
+                                  </Select>
+                                ) : (
+                                  <Textarea id={field.key} rows={3} placeholder={field.placeholder} value={textValue} onChange={(event) => setServiceDetails({ ...serviceDetails, [field.key]: event.target.value })} />
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </section>
+                    )}
 
                     <section className="space-y-4 border-t pt-6">
                       <h2 className="text-lg font-semibold text-primary">{category ? `${categoryLabels[category]} Requirements` : "Service Requirements"}</h2>
