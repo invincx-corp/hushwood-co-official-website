@@ -33,10 +33,14 @@ const ScrollToTop = () => {
 
   useEffect(() => {
     let frame = 0;
+    const originalScrollRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+
     const savePosition = () => {
       cancelAnimationFrame(frame);
+      const key = currentKey.current;
       frame = requestAnimationFrame(() => {
-        scrollPositions.current.set(currentKey.current, window.scrollY);
+        scrollPositions.current.set(key, window.scrollY);
       });
     };
 
@@ -44,6 +48,7 @@ const ScrollToTop = () => {
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", savePosition);
+      window.history.scrollRestoration = originalScrollRestoration;
     };
   }, []);
 
