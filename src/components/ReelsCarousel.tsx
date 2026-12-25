@@ -15,12 +15,12 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import birthdayReel from "../../public/reels/birthday.mp4.asset.json";
-import weddingReel from "../../public/reels/wedding.mp4.asset.json";
-import corporateReel from "../../public/reels/corporate.mp4.asset.json";
-import stationeryReel from "../../public/reels/stationery.mp4.asset.json";
-import decorationReel from "../../public/reels/decoration.mp4.asset.json";
-import festivalsReel from "../../public/reels/festivals.mp4.asset.json";
+import birthdayReel from "../reels/birthday.mp4.asset.json";
+import weddingReel from "../reels/wedding.mp4.asset.json";
+import corporateReel from "../reels/corporate.mp4.asset.json";
+import stationeryReel from "../reels/stationery.mp4.asset.json";
+import decorationReel from "../reels/decoration.mp4.asset.json";
+import festivalsReel from "../reels/festivals.mp4.asset.json";
 
 type Reel = {
   id: string;
